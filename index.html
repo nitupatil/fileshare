@@ -10,22 +10,22 @@
   </script>
 
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, ">
   
-  <title>Quickshares | Free Secure Anonymous File Sharing (No Login)</title>
-  <meta name="title" content="Quickshares | Free Secure Anonymous File Sharing (No Login)">
-  <meta name="description" content="Send files securely and anonymously without logging in. Free encrypted file transfer up to 40MB. Auto-deletes after 5 minutes.">
+  <title>Share Files Online Free with PIN & OTP | QuickShares</title>
+  <meta name="title" content="Share Files Online Free with PIN & OTP | QuickShares">
+  <meta name="description" content="Share files online free without signup. Send up to 40MB from phone to laptop with a PIN you set and a system OTP. Files expire after 5 minutes.">
   <meta name="keywords" content="anonymous file sharing, no login file transfer, secure file upload, encrypted file sharing, send files with PIN, ephemeral file storage">
   <meta name="robots" content="index, follow">
   
-  <link rel="canonical" href="https://nitupatil.github.io/fileshare/">
+  <link rel="canonical" href="https://quickshares.online/">
 
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://nitupatil.github.io/fileshare/">
-  <meta property="og:title" content="Quickshares - Share Files Anonymously">
-  <meta property="og:description" content="No Login. No Tracking. Encrypted file transfer that auto-deletes in 5 minutes.">
-  <meta property="og:image" content="https://nitupatil.github.io/fileshare/assets/Logo (2).webp">
-  <meta property="twitter:image" content="https://nitupatil.github.io/fileshare/assets/Logo (2).webp">
+  <meta property="og:url" content="https://quickshares.online/">
+  <meta property="og:title" content="Share Files Online Free | QuickShares">
+  <meta property="og:description" content="No signup. Send files with PIN + OTP; transfer expires in 5 minutes.">
+  <meta property="og:image" content="https://quickshares.online/assets/Logo (2).webp">
+  <meta property="twitter:image" content="https://quickshares.online/assets/Logo (2).webp">
 
   <link rel="icon" href="assets/Logo.png" type="image/png">
 
@@ -223,6 +223,10 @@
       .pin-grid { grid-template-columns: 1fr; }
     }
   </style>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Share Files Online Free | QuickShares">
+  <meta name="twitter:description" content="Send up to 40MB without signup using PIN + OTP. Expires in 5 minutes.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"QuickShares","url":"https://quickshares.online/","applicationCategory":"UtilitiesApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I share files online free?","acceptedAnswer":{"@type":"Answer","text":"Choose files, set a 4-digit PIN, send, then share the PIN and the OTP shown by QuickShares with the receiver."}},{"@type":"Question","name":"What is the difference between PIN and OTP?","acceptedAnswer":{"@type":"Answer","text":"You create the PIN. QuickShares generates the OTP after upload. The receiver needs both."}},{"@type":"Question","name":"How long are files available?","acceptedAnswer":{"@type":"Answer","text":"Transfers expire after 5 minutes."}}]}]}</script>
 </head>
 
 <body>
@@ -233,10 +237,10 @@
   
   <header>
     <div class="logo-container">
-      <img src="assets/Logo.png" alt="Quickshares Logo" class="logo-img" onerror="this.style.display='none'">
-      <h1>Quickshares.online</h1>
+      <img src="assets/Logo.png" alt="QuickShares Logo" class="logo-img" onerror="this.style.display='none'">
+      <h1>Share files online free</h1><p style="color:var(--text-muted);margin-top:8px">QuickShares — no signup, PIN + OTP, expires in 5 minutes.</p>
     </div>
-  </header>
+  <nav aria-label="Main" style="display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:18px"><a href="./" style="color:white">Home</a><a href="#how-it-works" style="color:white">How it works</a><a href="#faq" style="color:white">FAQ</a><a href="privacy.html" style="color:white">Privacy</a></nav></header>
 
   <div class="main-menu" id="mainMenu">
     <div class="menu-card send" id="uploadCard">
@@ -286,15 +290,15 @@
       </div>
 
       <div class="input-group">
-        <label>Create 4-Digit Security PIN</label>
+        <label>Create your 4-digit PIN <small style="color:var(--text-muted)">(you set this; QuickShares will generate the OTP)</small></label>
         <input type="password" id="pinInput" placeholder="0000" maxlength="4" inputmode="numeric" style="letter-spacing: 5px; font-weight: bold;">
       </div>
 
-      <button class="btn btn-glow" id="uploadBtn">
+      <p style="color:var(--text-muted);font-size:.9rem;margin-bottom:14px">Only someone with both your PIN and the generated OTP can access this transfer. It expires after 5 minutes — share both codes only with your receiver.</p><button class="btn btn-glow" id="uploadBtn" aria-describedby="uploadResult">
         <span class="material-icons">lock</span> Encrypt & Send
       </button>
 
-      <div id="uploadResult"></div>
+      <div id="uploadResult" role="alert" aria-live="polite"></div>
     </div>
   </div>
 
@@ -310,12 +314,12 @@
       </h2>
 
       <div class="input-group">
-        <label>Enter PIN</label>
+        <label>Enter PIN <small style="color:var(--text-muted)">(set by sender)</small></label>
         <input type="password" id="dPin" placeholder="0000" maxlength="4" inputmode="numeric" style="letter-spacing: 5px; font-weight: bold; text-align: center;">
       </div>
 
       <div class="input-group">
-        <label>Enter OTP</label>
+        <label>Enter OTP <small style="color:var(--text-muted)">(generated by QuickShares)</small></label>
         <input type="password" id="dOtp" placeholder="0000" maxlength="4" inputmode="numeric" style="letter-spacing: 5px; font-weight: bold; text-align: center;">
       </div>
 
@@ -323,24 +327,24 @@
         <span class="material-icons">no_encryption</span> Decrypt & View
       </button>
 
-      <div id="downloadResult"></div>
+      <div id="downloadResult" role="alert" aria-live="polite"></div>
     </div>
   </div>
 
-  <section class="seo-text">
+  <section class="seo-text" id="how-it-works">
     <h2>How to Share Files Securely and Anonymously</h2>
-    <p>Quickshares.online is the best <strong>free no-login file sharing platform</strong>. Simply upload your file, create a PIN, and share securely.</p>
+    <p>QuickShares is the best <strong>free no-login file sharing platform</strong>. Simply upload your file, create a PIN, and share securely.</p>
     <ul>
       <li><strong>Zero Knowledge:</strong> We cannot see your files. They are encrypted end-to-end.</li>
       <li><strong>Ephemeral Storage:</strong> Files are <em>auto-deleted</em> after 5 minutes for privacy.</li>
       <li><strong>PIN Protection:</strong> Only the person with the 4-digit PIN can download.</li>
     </ul>
-  </section>
+  <h3 id="faq">Frequently asked questions</h3><p><strong>PIN vs OTP?</strong> You create the PIN; QuickShares generates the OTP after upload. Receiver needs both.</p><p><strong>Need an account?</strong> No signup is needed. See our <a href="privacy.html" style="color:white">Privacy Policy</a>.</p></section>
 
 </div>
 
 <footer>
-  <p>&copy; 2026 Quickshares.online | Free Anonymous File Sharing</p>
+  <p>&copy; 2026 QuickShares | Free Anonymous File Sharing</p>
   <p style="margin-top:10px;"><a href="privacy.html">Privacy Policy</a></p>
 </footer>
 
@@ -455,10 +459,8 @@ const uploadResult = document.getElementById('uploadResult');
 uploadBtn.onclick = async () => {
   const pin = document.getElementById('pinInput').value.trim();
 
-  if (selectedFilesArray.length === 0 || !/^\d{4}$/.test(pin)) {
-    uploadResult.innerHTML = `<div class="result-box result-error">Please select files & enter a 4-digit PIN.</div>`;
-    return;
-  }
+  if (selectedFilesArray.length === 0) { uploadResult.innerHTML = `<div class="result-box result-error">Please select at least one file first.</div>`; document.getElementById('fileInput').focus(); return; }
+  if (!/^\d{4}$/.test(pin)) { uploadResult.innerHTML = `<div class="result-box result-error">Please create a 4-digit PIN (numbers only).</div>`; document.getElementById('pinInput').focus(); return; }
 
   uploadBtn.innerHTML = `<div class="spinner"></div> Uploading...`;
   uploadBtn.disabled = true;
